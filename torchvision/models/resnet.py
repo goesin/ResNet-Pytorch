@@ -62,7 +62,7 @@ class BasicBlock(nn.Module):
     def __init__(
         self,
         inplanes: int, # in_channel
-        planes: int, # out_channel
+        planes: int,
         stride: int = 1,
         downsample: Optional[nn.Module] = None,
         groups: int = 1, # 分组卷积组数
