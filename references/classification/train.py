@@ -392,9 +392,9 @@ def main(args):
 
 def get_args_parser(add_help=True):
     import argparse
-
+    # 创建一个空白命令行手册parser
     parser = argparse.ArgumentParser(description="PyTorch Classification Training", add_help=add_help)
-
+    # parser.add_argument给手册添加规则，比如--model代表啥
     parser.add_argument("--data-path", default="/datasets01/imagenet_full_size/061417/", type=str, help="dataset path")
     parser.add_argument("--model", default="resnet18", type=str, help="model name")
     parser.add_argument("--device", default="cuda", type=str, help="device (Use cuda or cpu Default: cuda)")
@@ -524,5 +524,7 @@ def get_args_parser(add_help=True):
 
 
 if __name__ == "__main__":
+    # .parse_args()解析命令行的命令，get_args_parser().parse_args()根据制定的规则解读命令行
+    # 生成的args是Namespace对象，有解析后的属性，例如args.model是'ResNet'，可以在main函数里调用
     args = get_args_parser().parse_args()
     main(args)
